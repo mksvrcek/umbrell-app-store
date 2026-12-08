@@ -79,6 +79,28 @@ services:
       # network, and another app may have a service called "api" too.
       BACKEND: tpr-opengym_api_1
       PORT: 3000
+      MCP_BACKEND: tpr-opengym_mcp_1
+      MCP_PORT: 3100
+
+  # MCP over HTTP at /mcp, so an AI assistant can use openGym's tools with a
+  # token from Settings -> API tokens. Holds no data and no secret: it reads and
+  # writes through the api with each request's own token.
+  mcp:
+    image: ghcr.io/duartesantos8/opengym-mcp:1.4.6@sha256:ecc1f9048aabd508b1bb41c0a64deb26da24583c50dc9777f6def04352cd1287
+    restart: on-failure
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      - api
+    environment:
+      MCP_PORT: 3100
+      OPENGYM_API_URL: http://tpr-opengym_api_1:3000
+      ORIGIN: http://${DEVICE_DOMAIN_NAME}:4496
 
   # Accounts, sign-in and per-profile data. Everything it stores is in /data.
   #
@@ -104,6 +126,10 @@ services:
       # Passkeys need HTTPS, which umbrel.local does not have, so profiles
       # can sign in with a name and password.
       PASSWORD_LOGIN: 1
+      # Shows the MCP address in Settings and turns on the connector sign-in
+      # (OAuth). That sign-in only works once ORIGIN is a public https
+      # address; a token sent as a request header works without it.
+      MCP: "on"
       # The first profile created becomes the admin (admin dashboard, password
       # resets, AI Coach setup).
       FIRST_USER_ADMIN: 1

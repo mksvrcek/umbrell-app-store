@@ -3,7 +3,7 @@ id: tpr-opengym
 name: openGym
 tagline: An open-source gym and training tracker
 category: files
-version: "1.4.6-patch.2"
+version: "1.4.6-patch.3"
 port: 4496
 description: >-
   openGym is an open-source gym and training tracker that keeps your workouts on your own Umbrel.
@@ -52,6 +52,9 @@ gallery:
   - https://opengym.ch/img/library-v2.png
 icon: https://opengym.ch/icon-512.png
 releaseNotes: >-
+  Adds openGym's MCP server at /mcp, so an AI assistant can use your openGym data with a token from Settings → API tokens.
+
+
   The AI Coach's Claude Agent SDK and Codex providers now work: the app uses a build of openGym's API that includes those runtimes. This is a larger download (about 1.8 GB).
 
 
