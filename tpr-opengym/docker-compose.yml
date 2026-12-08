@@ -81,17 +81,15 @@ services:
       PORT: 3000
 
   # Accounts, sign-in and per-profile data. Everything it stores is in /data.
+  #
+  # The image is openGym's own api source built with its "coach" target (see
+  # .github/workflows/opengym-coach-image.yml in this store), which adds the
+  # Claude Agent SDK and the Codex CLI for the AI Coach. It runs as root, as
+  # openGym ships it: Coach jobs are started as the image's unprivileged
+  # "coach" user, and only root can switch to it.
   api:
-    image: ghcr.io/duartesantos8/opengym-api:1.4.6@sha256:1913df42d97a3187a02281359b4b8b4835c844ea0f6665cb17cca07e74ec7f00
-    user: "1000:1000"
+    image: ghcr.io/mksvrcek/opengym-api-coach:1.4.6
     restart: on-failure
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
     environment:
       PORT: 3000
       DATA_DIR: /data
@@ -111,3 +109,10 @@ services:
       FIRST_USER_ADMIN: 1
     volumes:
       - ${APP_DATA_DIR}/data:/data
+      # The Codex sign-in cache. A Docker volume, not a folder next to data/:
+      # it has to belong to the "coach" user, and it is kept out of backups on
+      # purpose (if it is lost, sign the provider in again).
+      - coach-auth:/coach-auth
+
+volumes:
+  coach-auth:

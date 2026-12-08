@@ -3,7 +3,7 @@ id: tpr-opengym
 name: openGym
 tagline: An open-source gym and training tracker
 category: files
-version: "1.4.6-patch.1"
+version: "1.4.6-patch.2"
 port: 4496
 description: >-
   openGym is an open-source gym and training tracker that keeps your workouts on your own Umbrel.
@@ -52,7 +52,10 @@ gallery:
   - https://opengym.ch/img/library-v2.png
 icon: https://opengym.ch/icon-512.png
 releaseNotes: >-
-  openGym can now be opened at any address (umbrel.local, the LAN IP, a Tailscale IP or name). Before, sign-ins and saving only worked through umbrel.local.
+  The AI Coach's Claude Agent SDK and Codex providers now work: the app uses a build of openGym's API that includes those runtimes. This is a larger download (about 1.8 GB).
+
+
+  openGym can also be opened at any address (umbrel.local, the LAN IP, a Tailscale IP or name). Before, sign-ins and saving only worked through umbrel.local.
 dependencies: []
 path: ""
 defaultUsername: ""
