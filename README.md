@@ -17,4 +17,5 @@ This repository is a community app store for Umbrel. It expands on the existing 
 | Obsidian Sync | A docker container with the CouchDB database that can be used to setup obsidian live sync plugin, to sync your notes across devices |
 | Postgres | A clean postgres database installation with Adminer to help you make quick changes |
 | Docmost | An open-source wiki / documentation platform. |
+| openGym | An open-source gym and training tracker (workouts, routines, progression programs, statistics). Open it as http://umbrel.local:4496, not by IP: over plain http it only accepts sign-ins and saves from that address. Profiles sign in with a name and password, and the first profile created becomes the admin. |
 | Crafty (WIP - not working) | An app to allow you to manage multiple minecraft servers on your home server. | 

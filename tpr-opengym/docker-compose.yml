@@ -1,0 +1,64 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: tpr-opengym_web_1
+      APP_PORT: 8080
+      # openGym has its own profiles, and its phone app talks to this port
+      # without an Umbrel session, so the Umbrel login is not put in front.
+      PROXY_AUTH_ADD: "false"
+
+  # The web app (nginx): serves the frontend and proxies /api to the api service.
+  web:
+    image: ghcr.io/duartesantos8/opengym-web:1.4.6@sha256:0090133859add25df7e53d707176071d10654bac4611ab57924430b76f6b0d53
+    restart: on-failure
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /etc/nginx/conf.d:uid=101,gid=101
+      - /var/cache/nginx:uid=101,gid=101
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      - api
+    environment:
+      NGINX_PORT: 8080
+      # The container name rather than "api": Umbrel apps share one Docker
+      # network, and another app may have a service called "api" too.
+      BACKEND: tpr-opengym_api_1
+      PORT: 3000
+
+  # Accounts, sign-in and per-profile data. Everything it stores is in /data.
+  api:
+    image: ghcr.io/duartesantos8/opengym-api:1.4.6@sha256:1913df42d97a3187a02281359b4b8b4835c844ea0f6665cb17cca07e74ec7f00
+    user: "1000:1000"
+    restart: on-failure
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      TRUST_PROXY: 1
+      RP_NAME: openGym
+      # The address in the browser's bar. Over plain http the API refuses
+      # sign-ins and syncs that come from any other address, so the app has to
+      # be opened by the device name (http://umbrel.local:4496), not by IP.
+      # Behind HTTPS on a hostname of your own, set both to that hostname.
+      RP_ID: ${DEVICE_DOMAIN_NAME}
+      ORIGIN: http://${DEVICE_DOMAIN_NAME}:4496
+      # Passkeys need HTTPS, which umbrel.local does not have, so profiles
+      # can sign in with a name and password.
+      PASSWORD_LOGIN: 1
+      # The first profile created becomes the admin (admin dashboard, password
+      # resets, AI Coach setup).
+      FIRST_USER_ADMIN: 1
+    volumes:
+      - ${APP_DATA_DIR}/data:/data

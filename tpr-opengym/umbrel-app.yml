@@ -1,0 +1,58 @@
+manifestVersion: 1
+id: tpr-opengym
+name: openGym
+tagline: An open-source gym and training tracker
+category: files
+version: "1.4.6"
+port: 4496
+description: >-
+  openGym is an open-source gym and training tracker that keeps your workouts on your own Umbrel.
+
+
+  🛠️ SET-UP INSTRUCTIONS
+
+
+  Open openGym through **umbrel.local** (http://umbrel.local:4496, or your device's own name if you renamed it) and choose "Create new profile". Opened by IP address the page still loads, but openGym refuses sign-ins and saving there: over plain http it only accepts them from the one address it was set up for.
+
+
+  Profiles sign in with a name and a password. Passkeys, openGym's default, need HTTPS, which umbrel.local does not have. There are no default credentials, and the first profile created becomes the admin, so create yours before sharing the address.
+
+
+  The Umbrel login is not put in front of this app, so that the openGym phone app can connect to it. Anyone on your network can reach the sign-in screen and create a profile. To require an invite code for new profiles, add INVITE_ONLY: 1 to the api service in this app's docker-compose.yml and hand out codes from the admin dashboard.
+
+
+  WHAT IT DOES
+
+
+  - Around 5,600 exercises with animations, plus custom exercises with your own photos and videos
+
+  - Routines, weekly planning and progression programs (linear, Greyskull LP, double progression, timed)
+
+  - Guided workouts with a rest timer
+
+  - Statistics, muscle maps and body-weight tracking
+
+  - Profiles that sync across devices, an optional admin dashboard and an optional AI Coach
+
+  - Imports from Hevy and CSV, and 27 interface languages
+
+
+  For passkeys, notifications and use away from home, put openGym behind HTTPS on a hostname of your own (for example Tailscale Serve or a Cloudflare Tunnel) and set RP_ID and ORIGIN in this app's docker-compose.yml to that hostname. See https://opengym.ch/docs.html#selfhost.
+developer: Duarte Santos
+website: https://opengym.ch
+submitter: mksvrcek
+submission: https://github.com/mksvrcek/umbrell-app-store
+repo: https://github.com/DuarteSantos8/openGym
+support: https://github.com/DuarteSantos8/openGym/issues
+gallery:
+  - https://opengym.ch/img/home-v2.png
+  - https://opengym.ch/img/workout-v2.png
+  - https://opengym.ch/img/plan-v2.png
+  - https://opengym.ch/img/stats-v2.png
+  - https://opengym.ch/img/library-v2.png
+icon: https://opengym.ch/icon-512.png
+releaseNotes: ""
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
