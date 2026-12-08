@@ -3,11 +3,60 @@ version: "3.7"
 services:
   app_proxy:
     environment:
-      APP_HOST: tpr-opengym_web_1
+      APP_HOST: tpr-opengym_origin_1
       APP_PORT: 8080
       # openGym has its own profiles, and its phone app talks to this port
       # without an Umbrel session, so the Umbrel login is not put in front.
       PROXY_AUTH_ADD: "false"
+
+  # Lets openGym be opened at any address: umbrel.local, the LAN IP, a Tailscale
+  # IP or name. Over plain http the api accepts sign-ins and saves from the one
+  # address in ORIGIN only. This proxy checks the same thing a different way: a
+  # request whose Origin names the very host it was sent to comes from openGym's
+  # own page, so it is passed on with the Origin the api expects. A request from
+  # any other site keeps its Origin and is still refused.
+  origin:
+    image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+    restart: on-failure
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /etc/nginx/conf.d:uid=101,gid=101
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      - web
+    entrypoint:
+      - sh
+      - -c
+      - printf '%s\n' "$$NGINX_CONF" > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'
+    environment:
+      # "$$" is a literal "$" (Compose would otherwise expand it).
+      NGINX_CONF: |
+        map "$$http_origin|$$http_host" $$opengym_origin {
+            default $$http_origin;
+            "~*^https?://([^|/]+)\|\1$$" "http://${DEVICE_DOMAIN_NAME}:4496";
+        }
+        server {
+            listen 8080;
+            server_tokens off;
+            # Above openGym's own upload cap (MEDIA_UPLOAD_MAX, 112m).
+            client_max_body_size 128m;
+            location / {
+                resolver 127.0.0.11 valid=10s ipv6=off;
+                set $$opengym_web http://tpr-opengym_web_1:8080;
+                proxy_pass $$opengym_web;
+                proxy_http_version 1.1;
+                proxy_set_header Host $$http_host;
+                proxy_set_header Origin $$opengym_origin;
+                proxy_request_buffering off;
+                proxy_buffering off;
+                proxy_read_timeout 300s;
+                proxy_send_timeout 300s;
+            }
+        }
 
   # The web app (nginx): serves the frontend and proxies /api to the api service.
   web:
@@ -48,10 +97,10 @@ services:
       DATA_DIR: /data
       TRUST_PROXY: 1
       RP_NAME: openGym
-      # The address in the browser's bar. Over plain http the API refuses
-      # sign-ins and syncs that come from any other address, so the app has to
-      # be opened by the device name (http://umbrel.local:4496), not by IP.
-      # Behind HTTPS on a hostname of your own, set both to that hostname.
+      # The one address the api takes sign-ins and saves from. The origin
+      # service above maps every address openGym is opened at onto it, and has
+      # to name the same address. Behind HTTPS on a hostname of your own
+      # (for passkeys), set both to that hostname instead.
       RP_ID: ${DEVICE_DOMAIN_NAME}
       ORIGIN: http://${DEVICE_DOMAIN_NAME}:4496
       # Passkeys need HTTPS, which umbrel.local does not have, so profiles

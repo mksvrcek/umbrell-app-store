@@ -3,7 +3,7 @@ id: tpr-opengym
 name: openGym
 tagline: An open-source gym and training tracker
 category: files
-version: "1.4.6"
+version: "1.4.6-patch.1"
 port: 4496
 description: >-
   openGym is an open-source gym and training tracker that keeps your workouts on your own Umbrel.
@@ -12,7 +12,7 @@ description: >-
   🛠️ SET-UP INSTRUCTIONS
 
 
-  Open openGym through **umbrel.local** (http://umbrel.local:4496, or your device's own name if you renamed it) and choose "Create new profile". Opened by IP address the page still loads, but openGym refuses sign-ins and saving there: over plain http it only accepts them from the one address it was set up for.
+  Open openGym and choose "Create new profile". It works at any address you reach your Umbrel by: umbrel.local, its IP address on your network, or its Tailscale IP or name.
 
 
   Profiles sign in with a name and a password. Passkeys, openGym's default, need HTTPS, which umbrel.local does not have. There are no default credentials, and the first profile created becomes the admin, so create yours before sharing the address.
@@ -37,7 +37,7 @@ description: >-
   - Imports from Hevy and CSV, and 27 interface languages
 
 
-  For passkeys, notifications and use away from home, put openGym behind HTTPS on a hostname of your own (for example Tailscale Serve or a Cloudflare Tunnel) and set RP_ID and ORIGIN in this app's docker-compose.yml to that hostname. See https://opengym.ch/docs.html#selfhost.
+  For passkeys, notifications and use away from home, put openGym behind HTTPS on a hostname of your own (for example Tailscale Serve or a Cloudflare Tunnel) and set RP_ID, ORIGIN and the address in the origin service in this app's docker-compose.yml to that hostname. See https://opengym.ch/docs.html#selfhost.
 developer: Duarte Santos
 website: https://opengym.ch
 submitter: mksvrcek
@@ -51,7 +51,8 @@ gallery:
   - https://opengym.ch/img/stats-v2.png
   - https://opengym.ch/img/library-v2.png
 icon: https://opengym.ch/icon-512.png
-releaseNotes: ""
+releaseNotes: >-
+  openGym can now be opened at any address (umbrel.local, the LAN IP, a Tailscale IP or name). Before, sign-ins and saving only worked through umbrel.local.
 dependencies: []
 path: ""
 defaultUsername: ""
