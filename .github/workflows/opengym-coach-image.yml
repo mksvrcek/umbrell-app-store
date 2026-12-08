@@ -1,0 +1,57 @@
+# Builds openGym's API image with the AI Coach runtimes (Claude Agent SDK, Codex CLI)
+# included. openGym publishes only the image without them; this is the same source, built with
+# its own Dockerfile's "coach" target, for the tpr-opengym app.
+#
+# To move to a new openGym release: change OPENGYM_VERSION, let this run, then put the new
+# tag and digest in tpr-opengym/docker-compose.yml.
+name: openGym coach image
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/opengym-coach-image.yml
+
+env:
+  OPENGYM_VERSION: "1.4.6"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out openGym at the release tag
+        uses: actions/checkout@v4
+        with:
+          repository: DuarteSantos8/openGym
+          ref: v${{ env.OPENGYM_VERSION }}
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push (amd64 + arm64)
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: ./api
+          target: coach
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: false
+          build-args: |
+            VERSION=${{ env.OPENGYM_VERSION }}
+          tags: ghcr.io/${{ github.repository_owner }}/opengym-api-coach:${{ env.OPENGYM_VERSION }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+
+      - name: Image digest
+        run: echo "ghcr.io/${{ github.repository_owner }}/opengym-api-coach:${{ env.OPENGYM_VERSION }}@${{ steps.build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
