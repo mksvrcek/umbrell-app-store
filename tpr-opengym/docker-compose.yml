@@ -88,7 +88,7 @@ services:
   # openGym ships it: Coach jobs are started as the image's unprivileged
   # "coach" user, and only root can switch to it.
   api:
-    image: ghcr.io/mksvrcek/opengym-api-coach:1.4.6
+    image: ghcr.io/mksvrcek/opengym-api-coach:1.4.6@sha256:a1a369e67cb5ba14884023c3e8ad502eb5df261e648016b53909cfe557e38101
     restart: on-failure
     environment:
       PORT: 3000
