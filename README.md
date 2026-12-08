@@ -1,6 +1,6 @@
-## Umbrel Community App Store Template
+## Michael Svrcek App Store
 
-This repository is a community app store for Umbrel. It expands on the existing containers in the [Official Umbrel App Store](https://github.com/getumbrel/umbrel-apps).
+This repository is the Michael Svrcek community app store for Umbrel. It expands on the existing containers in the [Official Umbrel App Store](https://github.com/getumbrel/umbrel-apps).
 
 ## How to use:
 
