@@ -18,4 +18,5 @@ This repository is the Michael Svrcek community app store for Umbrel. It expands
 | Postgres | A clean postgres database installation with Adminer to help you make quick changes |
 | Docmost | An open-source wiki / documentation platform. |
 | openGym | An open-source gym and training tracker (workouts, routines, progression programs, statistics). Opens on port 4496 at any address (umbrel.local, LAN IP, Tailscale). Profiles sign in with a name and password, and the first profile created becomes the admin. |
+| Chat | Your chat with your OpenClaw agents, at chat.mksvrcek.com behind Cloudflare Access (port 18793). Needs OpenClaw; pair it once in OpenClaw after installing. |
 | Crafty (WIP - not working) | An app to allow you to manage multiple minecraft servers on your home server. | 

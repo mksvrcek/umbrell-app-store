@@ -1,0 +1,25 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: tpr-chat_web_1
+      APP_PORT: 3000
+      # Chat checks Cloudflare Access's token itself; Umbrel's login page in front of it isn't needed. The proxy
+      # listens on the app's port (18793, umbrel-app.yml), where the Cloudflare Tunnel's route for chat.mksvrcek.com
+      # already points (the old chat app's port), so the tunnel didn't need to change.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    image: ghcr.io/mksvrcek/cloud-chat:1.0.0
+    restart: on-failure
+    user: "1000:1000"
+    environment:
+      PORT: 3000
+      CHAT_DATA_DIR: /data
+      CHAT_GATEWAY_URL: ws://openclaw_gateway_1:18789
+      CHAT_ACCESS_TEAM: mksvrcek.cloudflareaccess.com
+      CHAT_FRAME_ANCESTORS: https://cloud.mksvrcek.com
+    volumes:
+      # device key (paired once with OpenClaw), titles cache, config.json (allowed emails, full UI address)
+      - ${APP_DATA_DIR}/data:/data

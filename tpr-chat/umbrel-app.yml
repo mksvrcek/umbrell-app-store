@@ -1,0 +1,31 @@
+manifestVersion: 1
+id: tpr-chat
+category: developer
+name: Chat
+version: "1.0.0"
+tagline: Your chat with your OpenClaw agents, anywhere behind Cloudflare Access
+description: >-
+  Chat is a small companion to OpenClaw: agents as contacts, every session including scheduled
+  and summoned runs named after their task, live replies, new chats, and approval and question
+  prompts. Its server is the only thing that talks to OpenClaw, as a paired operator client over
+  Umbrel's network; OpenClaw itself stays private.
+
+
+  It is meant to sit behind Cloudflare Access (a Cloudflare Tunnel to port 18793): every request must
+  carry Access's signed token, so opening it from the Umbrel dashboard shows only a pointer to its
+  public address.
+developer: mksvrcek
+website: https://github.com/mksvrcek
+dependencies:
+  - openclaw
+repo: https://github.com/mksvrcek/mksvrcek.com/tree/main/apps/chat
+support: ""
+port: 18793
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First version.
+submitter: mksvrcek
+submission: https://github.com/mksvrcek/umbrell-app-store
