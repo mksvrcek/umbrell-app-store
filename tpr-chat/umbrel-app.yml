@@ -2,7 +2,7 @@ manifestVersion: 1
 id: tpr-chat
 category: developer
 name: Chat
-version: "1.1.2"
+version: "1.1.3"
 tagline: Your chat with your OpenClaw agents, anywhere behind Cloudflare Access
 description: >-
   Chat is a small companion to OpenClaw: agents as contacts, every session including scheduled
@@ -26,6 +26,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Chat's corners now match Cloud's, including the rounder ones on an iPhone or the Duo in the Home Screen app.
+  Chat now uses Cloud's font on Windows and Android, and its corners match Cloud's on an iPhone or the Duo.
 submitter: mksvrcek
 submission: https://github.com/mksvrcek/umbrell-app-store
