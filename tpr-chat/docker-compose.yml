@@ -13,7 +13,13 @@ services:
   web:
     image: ghcr.io/mksvrcek/cloud-chat:1.0.0
     restart: on-failure
-    user: "1000:1000"
+    # Starts as root only to hand /data to uid 1000 (an install made before data/ shipped in this store got a
+    # root-owned folder, and Chat crashed on EACCES writing device.json), then runs as the image's "node" user.
+    user: "0:0"
+    entrypoint:
+      - sh
+      - -c
+      - chown 1000:1000 /data && exec su node -s /bin/sh -c "exec node server/index.mjs"
     environment:
       PORT: 3000
       CHAT_DATA_DIR: /data
