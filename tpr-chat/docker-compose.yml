@@ -11,7 +11,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/mksvrcek/cloud-chat:1.0.0
+    image: ghcr.io/mksvrcek/cloud-chat:1.1.0
     restart: on-failure
     # Starts as root only to hand /data to uid 1000 (an install made before data/ shipped in this store got a
     # root-owned folder, and Chat crashed on EACCES writing device.json), then runs as the image's "node" user.
