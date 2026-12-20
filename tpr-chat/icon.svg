@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- Chat's icon for the Umbrel store: Cloud's own Chat app icon (.app-icon.is-app, .ai-chat sky-to-mint, the g-chat two bubbles), square: Umbrel rounds it. Developer, 20 Dec 2026 -->
+<defs>
+<linearGradient id="bg" x1=".37" y1="0" x2=".63" y2="1"><stop offset="0" stop-color="#6FE3D0"/><stop offset=".7" stop-color="#1F7BEA"/><stop offset="1" stop-color="#1860B7"/></linearGradient>
+<radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="51.2" cy="-12.8" r="243.2" gradientTransform="translate(51.2 -12.8) scale(1 .789) translate(-51.2 12.8)"><stop offset="0" stop-color="#BEF2EA"/><stop offset=".62" stop-color="#BEF2EA" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#000" flood-opacity=".16"/><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1F7BEA" flood-opacity=".55"/></filter>
+</defs>
+<rect width="256" height="256" fill="url(#bg)"/>
+<rect width="256" height="256" fill="url(#lit)"/>
+<g fill="#fff" filter="url(#sh)" transform="translate(46.08 46.08) scale(6.8267)">
+<path opacity=".55" d="M9 2.6h8.6A4.4 4.4 0 0 1 22 7v3.6a4.4 4.4 0 0 1-2.2 3.8v2.5a.6.6 0 0 1-1 .45l-2.6-2.35H15.5V12a5.4 5.4 0 0 0-5.4-5.4H4.9A4.4 4.4 0 0 1 9 2.6z"/>
+<path d="M5.6 8.4h4.6a4 4 0 0 1 4 4v3.2a4 4 0 0 1-4 4H8.3l-3 2.5a.6.6 0 0 1-1-.46v-2.2a4 4 0 0 1-2.7-3.8v-3.2a4 4 0 0 1 4-4z"/>
+</g>
+</svg>
