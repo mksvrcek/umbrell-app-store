@@ -2,7 +2,7 @@ manifestVersion: 1
 id: tpr-chat
 category: developer
 name: Chat
-version: "1.1.6"
+version: "1.1.7"
 tagline: Your chat with your OpenClaw agents, anywhere behind Cloudflare Access
 description: >-
   Chat is a small companion to OpenClaw: agents as contacts, every session including scheduled
@@ -26,6 +26,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  A working agent's words and steps now show in Chat as it works, not only when it's done.
+  The conversation now fills the whole chat area on a wide screen, not two thirds of it.
 submitter: mksvrcek
 submission: https://github.com/mksvrcek/umbrell-app-store
