@@ -3,7 +3,7 @@ id: tpr-chat
 category: developer
 name: Chat
 icon: https://raw.githubusercontent.com/mksvrcek/umbrell-app-store/master/tpr-chat/icon.svg
-version: "1.1.13"
+version: "1.1.14"
 tagline: Your chat with your OpenClaw agents, anywhere behind Cloudflare Access
 description: >-
   Chat is a small companion to OpenClaw: agents as contacts, every session including scheduled
@@ -27,6 +27,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Attach pictures, screenshots and files in Chat and the quick chat window: the paperclip, paste a screenshot, or drop files on the conversation.
+  Quick chats last two hours instead of 15 minutes, and a chat you have open never expires.
 submitter: mksvrcek
 submission: https://github.com/mksvrcek/umbrell-app-store
