@@ -3,7 +3,7 @@ id: tpr-chat
 category: developer
 name: Chat
 icon: https://raw.githubusercontent.com/mksvrcek/umbrell-app-store/master/tpr-chat/icon.svg
-version: "1.2.0"
+version: "1.2.1"
 tagline: Your chat with your OpenClaw agents, anywhere behind Cloudflare Access
 description: >-
   Chat is a small companion to OpenClaw: agents as contacts, every session including scheduled
@@ -27,6 +27,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Chat in Cloud's new look, Full colour, when you have it switched on. Also fixed: a new chat's first message always sends, and the bubble opens your recent chat.
+  The bubble and chat heads open on the last chat you had open, and never go back to one you hid.
 submitter: mksvrcek
 submission: https://github.com/mksvrcek/umbrell-app-store
