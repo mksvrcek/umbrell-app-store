@@ -3,7 +3,7 @@ id: tpr-chat
 category: developer
 name: Chat
 icon: https://raw.githubusercontent.com/mksvrcek/umbrell-app-store/master/tpr-chat/icon.svg
-version: "1.6.0"
+version: "1.7.0"
 tagline: Your chat with your OpenClaw agents, anywhere behind Cloudflare Access
 description: >-
   Chat is a small companion to OpenClaw: agents as contacts, every session including scheduled
@@ -27,6 +27,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  What you ask by Siri is named by your words, with the answer under them.
+  On the Duo, open or closed, the chat fills the page and has a close button.
 submitter: mksvrcek
 submission: https://github.com/mksvrcek/umbrell-app-store
