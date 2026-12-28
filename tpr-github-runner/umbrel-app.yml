@@ -1,0 +1,43 @@
+manifestVersion: 1
+id: tpr-github-runner
+category: developer
+name: GitHub Runner
+icon: https://raw.githubusercontent.com/mksvrcek/umbrell-app-store/master/tpr-github-runner/icon.svg
+version: "2.339.1"
+tagline: Runs a private repository's GitHub Actions jobs on your Umbrel
+description: >-
+  A self-hosted GitHub Actions runner for mksvrcek/mksvrcek.com, named and labelled "umbrel". It takes one job at a time
+  and starts afresh after each. It has no page to open: its state is in its logs, and in the repository's
+  Settings → Actions → Runners.
+
+
+  SET-UP
+
+
+  Make a fine-grained GitHub token for that repository only, with Administration: Read and write. In this app's
+  Settings → Advanced → Environment variables, paste it as ACCESS_TOKEN and apply. Until then the app waits.
+
+
+  Jobs can't control Docker on the Umbrel. Use it for private repositories only: on a public one, a stranger's pull
+  request could run code here.
+developer: myoung34
+website: https://github.com/myoung34/docker-github-actions-runner
+repo: https://github.com/myoung34/docker-github-actions-runner
+support: https://github.com/myoung34/docker-github-actions-runner/issues
+submitter: mksvrcek
+submission: https://github.com/mksvrcek/umbrell-app-store
+environment:
+  - name: ACCESS_TOKEN
+    services:
+      - token
+    note: >-
+      Fine-grained GitHub token for mksvrcek/mksvrcek.com only, with Administration: Read and write. It shows here as
+      plain text.
+port: 18794
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+dependencies: []
+releaseNotes: >-
+  First version.

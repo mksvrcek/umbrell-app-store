@@ -1,0 +1,91 @@
+version: "3.7"
+
+# No app_proxy: the app has no page. There is no docker.sock either, on purpose: it would give every job control of
+# Docker on the Umbrel.
+#
+# The GitHub token is only ever in the "token" service. A job can read its own container's environment, so the runner
+# gets a registration code that lasts an hour instead, through a volume it can only read.
+
+services:
+  token:
+    image: myoung34/github-runner:2.339.1-ubuntu-noble@sha256:756c0a39b4df358e976857e99e64dc114726c3603620332e1029753bc9cf556d
+    restart: unless-stopped
+    init: true
+    mem_limit: 128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      REPO: mksvrcek/mksvrcek.com
+      # Set in Umbrel: the app's Settings > Advanced > Environment variables. Never here: this repository is public.
+      ACCESS_TOKEN: ""
+    volumes:
+      - registration:/registration
+    entrypoint:
+      - bash
+      - -c
+      - |
+        umask 077
+        rm -f /registration/*
+        if [ -z "$$ACCESS_TOKEN" ]; then
+          echo "ACCESS_TOKEN is missing. Set it in Umbrel: this app's Settings > Advanced > Environment variables."
+          exec sleep infinity
+        fi
+        while :; do
+          # The header goes in through stdin, so the token isn't in the process list.
+          answer=$$(printf 'Authorization: Bearer %s\n' "$$ACCESS_TOKEN" | curl -sS -m 30 -X POST -H @- \
+            -H 'Accept: application/vnd.github+json' -w '\n%{http_code}' \
+            "https://api.github.com/repos/$$REPO/actions/runners/registration-token")
+          code=$${answer##*$$'\n'}
+          if [ "$$code" = 201 ]; then
+            jq -r .token <<<"$${answer%$$'\n'*}" > /registration/.new && mv /registration/.new /registration/code
+            [ "$$last" = 201 ] || echo "GitHub accepted the token for $$REPO."
+            wait=1500
+          else
+            case "$$code" in
+              401) echo "GitHub refused ACCESS_TOKEN (401): it's wrong, expired or revoked." ;;
+              403|404) echo "ACCESS_TOKEN can't register runners ($$code): it needs $$REPO, with Administration: Read and write." ;;
+              *) echo "No registration code from GitHub (answer: $${code:-none})." ;;
+            esac
+            echo "Trying again in 5 minutes."
+            wait=300
+          fi
+          last=$$code
+          sleep "$$wait"
+        done
+
+  runner:
+    image: myoung34/github-runner:2.339.1-ubuntu-noble@sha256:756c0a39b4df358e976857e99e64dc114726c3603620332e1029753bc9cf556d
+    # Always, not on-failure: the runner takes one job, exits cleanly and starts again for the next.
+    restart: unless-stopped
+    init: true
+    mem_limit: 3g
+    depends_on:
+      - token
+    environment:
+      REPO_URL: https://github.com/mksvrcek/mksvrcek.com
+      RUNNER_NAME: umbrel
+      LABELS: umbrel
+      EPHEMERAL: "true"
+      UNSET_CONFIG_VARS: "true"
+      # The image is pinned, so new versions come with this app's updates. GitHub stops sending jobs to a runner that is
+      # more than 30 days behind a new release.
+      DISABLE_AUTO_UPDATE: "true"
+      # GitHub removes a one-job runner itself, and a restarted one takes its old place by name.
+      DISABLE_AUTOMATIC_DEREGISTRATION: "true"
+    volumes:
+      - registration:/registration:ro
+    entrypoint:
+      - bash
+      - -c
+      - |
+        rm -rf /_work/*
+        fresh() { [ -s /registration/code ] && [ $$(( $$(date +%s) - $$(stat -c %Y /registration/code) )) -lt 3000 ]; }
+        fresh || echo "Waiting for a registration code. The token part's log says what's missing."
+        until fresh; do sleep 5; done
+        export RUNNER_TOKEN="$$(cat /registration/code)"
+        exec /entrypoint.sh ./bin/Runner.Listener run --startuptype service
+
+volumes:
+  registration:
