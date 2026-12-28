@@ -3,7 +3,7 @@ id: tpr-chat
 category: developer
 name: Chat
 icon: https://raw.githubusercontent.com/mksvrcek/umbrell-app-store/master/tpr-chat/icon.svg
-version: "1.7.5"
+version: "1.8.0"
 tagline: Your chat with your OpenClaw agents, anywhere behind Cloudflare Access
 description: >-
   Chat is a small companion to OpenClaw: agents as contacts, every session including scheduled
@@ -27,6 +27,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  A file you send shows its whole name on your message, however long.
+  A task an agent names shows as a small card, with what changed on it.
 submitter: mksvrcek
 submission: https://github.com/mksvrcek/umbrell-app-store
